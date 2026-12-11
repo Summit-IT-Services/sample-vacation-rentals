@@ -200,6 +200,25 @@ p{margin:0 0 1em}
 .lb img{max-height:88vh;max-width:92vw;border-radius:8px}
 .lb button{position:absolute;top:16px;right:20px;background:none;border:0;color:#fff;font-size:2.2rem;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ---- v2 polish (12-10): scroll progress, header on scroll, phone hero photo first, motion ---- */
+.nav{transition:box-shadow .25s,background .25s}.navin{transition:min-height .25s}
+.nav.scrolled{box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}.nav.scrolled .navin{min-height:60px}
+.sprog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--sp,0));pointer-events:none}
+.btn:active{transform:scale(.97)}
+.form input:focus,.form select:focus,.form textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+p{text-wrap:pretty}
+@media (max-width:860px){
+  .hero-split,.hero-dark{padding-top:18px}
+  .hero-split .hero-fig,.hero-dark .hero-fig{order:-1;aspect-ratio:16/10;margin-bottom:4px}
+}
+.js .hero-copy>*{animation:k-rise .8s cubic-bezier(.2,.7,.2,1) both}
+.js .hero-copy>:nth-child(2){animation-delay:.08s}.js .hero-copy>:nth-child(3){animation-delay:.16s}.js .hero-copy>:nth-child(4){animation-delay:.24s}.js .hero-copy>:nth-child(n+5){animation-delay:.32s}
+.js .hero-fig img,.js .hero-band{animation:k-settle 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes k-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes k-settle{from{opacity:.4;transform:scale(1.06)}to{opacity:1;transform:none}}
+.js .rv .ph img,.js .ph.rv img{transform:scale(1.07);transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in .ph img,.js .ph.rv.in img{transform:none}
+@media (prefers-reduced-motion:reduce){.js .hero-copy>*,.js .hero-fig img,.js .hero-band{animation:none}.js .rv .ph img,.js .ph.rv img{transform:none;transition:none}.sprog{display:none}}
 
 .outbox{background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;gap:12px}
 .outbox .big{font-family:var(--head);font-size:clamp(2.4rem,5vw,3.4rem);font-weight:var(--hw);line-height:1}
@@ -229,7 +248,7 @@ input[type=range]{accent-color:var(--accent);width:100%}
 </head>
 <body>
 <div class="samplebar"><div class="wrap"><span><span class="hide-sm">Sample website for a fictional vacation rental company · </span>built by <b>Summit IT Services</b></span><a href="/">Get a site like this &rarr;</a></div></div>
-<header class="nav"><div class="wrap navin"><a class="brand" href="#top"><span class="mark"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span>Snowdrift Stays<small>Breckenridge vacation homes</small></span></a><nav id="menu" aria-label="Main"><a href="#stays">Stays</a><a href="#direct">Why direct</a><a href="#owners">For owners</a><a href="#faq">FAQ</a></nav><a class="btn sm" href="#stays">Check dates</a><button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
+<header class="nav"><div class="wrap navin"><a class="brand" href="#top"><span class="mark"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span>Snowdrift Stays<small>Breckenridge vacation homes</small></span></a><nav id="menu" aria-label="Main"><a href="#stays">Stays</a><a href="#direct">Why direct</a><a href="#owners">For owners</a><a href="#faq">FAQ</a></nav><a class="btn sm" href="#stays">Check dates</a><button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><div class="sprog" aria-hidden="true"></div></header>
 <main>
 <section class="hero hero-panel" id="top" style="--img:url(img/hero.jpg)" aria-label="Snowy timber townhomes glowing at dusk"><div class="wrap"><div class="hero-copy rv"><span class="kicker">Breckenridge · Frisco · Keystone</span><h1>Mountain homes, booked direct.</h1><p class="lead">Eleven hand-kept condos and cabins, five minutes or less from the lifts. Book here and the booking-site service fee stays in your pocket.</p><div class="ctas"><a class="btn" href="#stays">See available stays</a></div><form class="form" id="hsearch" style="margin-top:22px" onsubmit="return false"><div class="row">
 <label>Check in<input type="date" id="h-in"></label><label>Check out<input type="date" id="h-out"></label></div>
@@ -281,6 +300,17 @@ document.documentElement.classList.add('js');
   var lb=document.querySelector('.lb');
   if(lb){var li=lb.querySelector('img');document.querySelectorAll('[data-lb]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();li.src=a.getAttribute('href');li.alt=a.querySelector('img').alt;lb.classList.add('open')})});
     lb.addEventListener('click',function(ev){if(ev.target!==li)lb.classList.remove('open')});document.addEventListener('keydown',function(ev){if(ev.key==='Escape')lb.classList.remove('open')})}
+  // cards in one grid arrive one after another
+  document.querySelectorAll('.rv').forEach(function(el){var sib=[].filter.call(el.parentElement.children,function(c){return c.classList.contains('rv')});var i=sib.indexOf(el);if(i>0)el.style.transitionDelay=Math.min(i,5)*80+'ms'});
+  // header tightens once you scroll; a thin line in the brand colour shows how far down the page you are
+  var nv=document.querySelector('.nav'),tk=false;
+  function fr(){tk=false;var mx=document.documentElement.scrollHeight-innerHeight;document.documentElement.style.setProperty('--sp',mx>0?Math.min(1,scrollY/mx).toFixed(4):0);if(nv)nv.classList.toggle('scrolled',scrollY>40)}
+  addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(fr)}},{passive:true});fr();
+  // numbers in the stats row count up the first time they come into view
+  if(io&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var so=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;so.unobserve(x.target);
+    var b=x.target,o=b.textContent,m=o.match(/^(\D*)([\d,]+)(.*)$/);if(!m)return;var to=+m[2].replace(/,/g,'');if(!to)return;var t0=performance.now();
+    (function st(now){var k=Math.min(1,(now-t0)/1000),v=Math.round(to*(1-Math.pow(1-k,3)));b.textContent=m[1]+(m[2].indexOf(',')>-1?v.toLocaleString('en-US'):v)+m[3];if(k<1)requestAnimationFrame(st);else b.textContent=o})(t0)})},{threshold:.6});
+    document.querySelectorAll('.stats b').forEach(function(b){so.observe(b)})}
   document.querySelectorAll('[data-year]').forEach(function(x){x.textContent=new Date().getFullYear()});
 })();
 window.money=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
